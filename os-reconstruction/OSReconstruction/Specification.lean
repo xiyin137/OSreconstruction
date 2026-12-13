@@ -120,8 +120,14 @@ structure OsterwalderSchraderAxioms (d : ℕ) [NeZero d] where
 
       Expressed via the connected n-point functions: the connected part Sₙᶜ vanishes
       for n ≥ 2 at large separations. Equivalently, for product test functions
-      with widely separated supports, S_{n+m} factorizes. -/
+      with widely separated supports, S_{n+m} factorizes.
+
+      As in OS I, p. 88, the property is asked only of the reflected positive-time
+      blocks: `f` is the OS conjugate of a test function supported in the ordered
+      positive-time region, and `g` is supported there. -/
   E4_cluster : ∀ (n m : ℕ) (f : ZeroDiagonalSchwartz d n) (g : ZeroDiagonalSchwartz d m),
+    tsupport (fun x => f.1 (timeReflectionN d x)) ⊆ OrderedPositiveTimeRegion d n →
+    tsupport (g.1 : NPointDomain d m → ℂ) ⊆ OrderedPositiveTimeRegion d m →
     -- Cluster property: as spatial separation increases, S_{n+m} factorizes.
     -- For any ε > 0, there exists R > 0 such that for spatial translation a with |a| > R,
     -- |S_{n+m}(f ⊗ τ_a g) - S_n(f) · S_m(g)| < ε

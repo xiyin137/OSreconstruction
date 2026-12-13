@@ -28,8 +28,14 @@ older theorem with every definition literally unchanged.
    The original-input growth convention is equivalent to the arity-dependent
    convention after uniform changes of constants. Wick-paired family
    uniqueness is included.
+6. **Cluster property.** `E4_cluster` is asked only of the reflected
+   positive-time blocks, as in Osterwalder and Schrader's E4 (OS I, p. 88):
+   `f ∘ θ` and `g` are supported in the ordered positive-time region. The
+   radius stays uniform in the spatial direction. The Euclidean-to-Minkowski
+   proof reads the field for these blocks only, and the reverse endpoint
+   proves it for all zero-diagonal blocks.
 
-The E0--E4 record, zero-diagonal and full Schwartz test spaces, normalization,
+The E0--E3 record, zero-diagonal and full Schwartz test spaces, normalization,
 positivity, Wick pairing, cone conventions, and positive spatial-dimension
 assumption are unchanged from that comparison point. Locality was already
 adjacent-swap locality; its explicit name is a compatibility rename. The

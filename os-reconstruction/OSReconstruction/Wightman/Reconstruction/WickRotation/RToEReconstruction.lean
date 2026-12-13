@@ -42,7 +42,7 @@ def constructOsterwalderSchraderAxioms (Wfn : WightmanFunctions d) :
   E2_reflection_positive := rToE_schwingerExtension_os_positivity Wfn
   E3_symmetric := fun n σ f g hfg =>
     wickRotatedBoundaryPairing_symmetric Wfn n σ f.1 g.1 hfg
-  E4_cluster := fun _n _m f g ε hε => rToE_constructed_full_E4 Wfn f g ε hε
+  E4_cluster := fun _n _m f g _ _ ε hε => rToE_constructed_full_E4 Wfn f g ε hε
 
 @[simp]
 theorem constructOsterwalderSchraderAxioms_S (Wfn : WightmanFunctions d) :

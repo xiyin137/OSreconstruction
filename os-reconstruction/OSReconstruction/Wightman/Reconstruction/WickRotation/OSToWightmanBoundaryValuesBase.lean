@@ -131,6 +131,38 @@ theorem VanishesToInfiniteOrderOnCoincidence_osConj_of_tsupport_subset_orderedPo
         (hosConj hxsupport)) hxcoin
   exact VanishesToInfiniteOrderOnCoincidence_of_tsupport_disjoint (f := f.osConj) hdisj
 
+/-- Time reflection of configurations is an involution. -/
+theorem timeReflectionN_timeReflectionN_local {n : ℕ} (x : NPointDomain d n) :
+    timeReflectionN d (timeReflectionN d x) = x :=
+  funext fun i => timeReflection_timeReflection d (x i)
+
+/-- The OS conjugate read through time reflection is the complex conjugate. -/
+theorem osConj_comp_timeReflectionN_local {n : ℕ} (f : SchwartzNPoint d n) :
+    (fun x => f.osConj (timeReflectionN d x)) = fun x => starRingEnd ℂ (f x) :=
+  funext fun x => by
+    rw [SchwartzNPoint.osConj_apply, timeReflectionN_timeReflectionN_local]
+
+/-- The OS conjugate of an ordered positive-time test function, read through time
+reflection, is supported in the ordered positive-time region. -/
+theorem tsupport_ofClassical_osConj_comp_subset_local {n : ℕ} (f : SchwartzNPoint d n)
+    (hf_ord : tsupport (f : NPointDomain d n → ℂ) ⊆ OrderedPositiveTimeRegion d n) :
+    tsupport (fun x => (ZeroDiagonalSchwartz.ofClassical f.osConj).1 (timeReflectionN d x)) ⊆
+      OrderedPositiveTimeRegion d n := by
+  rw [ZeroDiagonalSchwartz.coe_ofClassical_of_vanishes _
+    (VanishesToInfiniteOrderOnCoincidence_osConj_of_tsupport_subset_orderedPositiveTimeRegion_local
+      (d := d) f hf_ord), osConj_comp_timeReflectionN_local]
+  exact (tsupport_comp_subset (g := starRingEnd ℂ) (map_zero _) _).trans hf_ord
+
+omit [NeZero d] in
+/-- An ordered positive-time test function keeps its support as a zero-diagonal test. -/
+theorem tsupport_ofClassical_subset_local {m : ℕ} (g : SchwartzNPoint d m)
+    (hg_ord : tsupport (g : NPointDomain d m → ℂ) ⊆ OrderedPositiveTimeRegion d m) :
+    tsupport ((ZeroDiagonalSchwartz.ofClassical g).1 : NPointDomain d m → ℂ) ⊆
+      OrderedPositiveTimeRegion d m := by
+  rw [ZeroDiagonalSchwartz.coe_ofClassical_of_vanishes _
+    (VanishesToInfiniteOrderOnCoincidence_of_support_subset_orderedPositiveTimeRegion g hg_ord)]
+  exact hg_ord
+
 /-- Euclidean cluster property specialized to the exact translated single-split
 shell appearing in the BV cluster route. This isolates the genuine OS-I
 large-spatial input before any boundary-value comparison is applied. -/
@@ -153,7 +185,9 @@ theorem schwinger_cluster_osConjTensorProduct_translate_spatial_right_local
   let f0 : ZeroDiagonalSchwartz d n := ZeroDiagonalSchwartz.ofClassical (f.osConj)
   let g0 : ZeroDiagonalSchwartz d m := ZeroDiagonalSchwartz.ofClassical g
   intro ε hε
-  obtain ⟨R, hR, hcluster⟩ := OS.E4_cluster n m f0 g0 ε hε
+  obtain ⟨R, hR, hcluster⟩ := OS.E4_cluster n m f0 g0
+    (tsupport_ofClassical_osConj_comp_subset_local f hf_ord)
+    (tsupport_ofClassical_subset_local g hg_ord) ε hε
   refine ⟨R, hR, ?_⟩
   intro a ha_large
   let a0 : SpacetimeDim d := Fin.cons 0 a

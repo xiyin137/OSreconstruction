@@ -321,6 +321,8 @@ structure OS (d : ℕ) [NeZero d] where
   E3_symmetric : ∀ (n : ℕ) (σ : Equiv.Perm (Fin n)) (f g : ZeroTest d n),
     (∀ x, g.1 x = f.1 (fun i => x (σ i))) → S n f = S n g
   E4_cluster : ∀ (n m : ℕ) (f : ZeroTest d n) (g : ZeroTest d m),
+    tsupport (fun x => f.1 (timeReflectionN d x)) ⊆ orderedPositiveTimeRegion d n →
+    tsupport (g.1 : Config d m → ℂ) ⊆ orderedPositiveTimeRegion d m →
     ∀ ε : ℝ, ε > 0 → ∃ R : ℝ, R > 0 ∧
       ∀ a : Point d, a 0 = 0 → (∑ i : Fin d, (a (Fin.succ i)) ^ 2) > R ^ 2 →
         ∀ g_a : ZeroTest d m,
